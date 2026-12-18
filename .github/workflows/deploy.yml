@@ -27,8 +27,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/hackwithnoman:latest
-            ghcr.io/hackwithnoman:${{ github.sha }}
+            tags: ghcr.io/hackwithnoman/${{ github.event.repository.name }}:latest
+            ghcr.io/hackwithnoman/${{ github.event.repository.name }}:${{ github.sha }}
           build-args: |
             NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}
           cache-from: type=gha
