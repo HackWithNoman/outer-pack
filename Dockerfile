@@ -1,6 +1,7 @@
 FROM node:22-alpine AS deps
 WORKDIR /src/app
-COPY package.json package-lock.json ./
+COPY package.json pnpm-lock.yaml ./
+RUN corepack enable && pnpm install --frozen-lockfile
 RUN npm ci
 
 FROM node:22-alpine AS builder
